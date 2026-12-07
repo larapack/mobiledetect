@@ -10,7 +10,7 @@ Info
 ====================
 
 Version: 1.0    
-Author: Mark Topper [[Facebook]](https://www.facebook.com/marktopper) [[Github]](https://github.com/marktopper) [[Twitter]](https://www.twitter.com/webmanio/)    
+Author: Mark Topper [[Facebook]](https://www.facebook.com/marktopper) [[Github]](https://github.com/marktopper) [[X]](https://x.com/marktopper)\
 Website: [www.webman.io](https://www.webman.io/larapack/mobiledetect)   
 Email: [mark@webman.io](mailto:mark@webman.io)
 
