@@ -1,3 +1,10 @@
+> [!NOTE]
+> **This project is archived.** 👋
+>
+> It was built for Laravel 4. For device detection today, use [mobiledetect/mobiledetectlib](https://github.com/serbanghita/Mobile-Detect) directly. The code stays here, read-only, for anyone who wants to look back or fork it.
+>
+> A big thank you to everyone who used it, reported issues and contributed over the years. 💛
+
 # MobilDetect package for Laravel
 
 [![Build Status](https://travis-ci.org/larapack/mobiledetect.svg)](https://travis-ci.org/larapack/laravel-mobiledetect)
