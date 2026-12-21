@@ -31,6 +31,7 @@ jobs:
 
       - name: Install dependencies
         run: |
+          composer config policy.advisories.block false
           composer require "laravel/framework:${{ matrix.stack.laravel }}" "orchestra/testbench:${{ matrix.stack.testbench }}" --no-interaction --no-update
           composer update --prefer-stable --no-interaction --no-progress
 
