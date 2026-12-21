@@ -1,0 +1,38 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: '0 6 * * 1'
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    strategy:
+      fail-fast: false
+      matrix:
+        stack:
+          - { laravel: '11.*', testbench: '9.*', php: '8.3' }
+          - { laravel: '12.*', testbench: '10.*', php: '8.4' }
+          - { laravel: '13.*', testbench: '11.*', php: '8.5' }
+
+    name: Laravel ${{ matrix.stack.laravel }} - PHP ${{ matrix.stack.php }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.stack.php }}
+          extensions: pdo_sqlite
+          coverage: none
+
+      - name: Install dependencies
+        run: |
+          composer require "laravel/framework:${{ matrix.stack.laravel }}" "orchestra/testbench:${{ matrix.stack.testbench }}" --no-interaction --no-update
+          composer update --prefer-stable --no-interaction --no-progress
+
+      - name: Run tests
+        run: vendor/bin/phpunit
