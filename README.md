@@ -1,62 +1,110 @@
-> [!NOTE]
-> **This project is archived.** 👋
->
-> It was built for Laravel 4. For device detection today, use [mobiledetect/mobiledetectlib](https://github.com/serbanghita/Mobile-Detect) directly. The code stays here, read-only, for anyone who wants to look back or fork it.
->
-> A big thank you to everyone who used it, reported issues and contributed over the years. 💛
+# Mobile Detect for Laravel
 
-# MobilDetect package for Laravel
+[![Latest Version on Packagist](https://img.shields.io/packagist/v/larapack/mobiledetect.svg?style=flat-square)](https://packagist.org/packages/larapack/mobiledetect)
+[![Total Downloads](https://img.shields.io/packagist/dt/larapack/mobiledetect.svg?style=flat-square)](https://packagist.org/packages/larapack/mobiledetect)
+[![PHP Version](https://img.shields.io/packagist/dependency-v/larapack/mobiledetect/php.svg?style=flat-square)](https://packagist.org/packages/larapack/mobiledetect)
+[![Laravel](https://img.shields.io/badge/laravel-11%20%E2%80%93%2013-FF2D20.svg?style=flat-square&logo=laravel&logoColor=white)](#compatibility)
+[![Tests](https://img.shields.io/github/actions/workflow/status/larapack/mobiledetect/tests.yml?branch=master&label=tests&style=flat-square)](https://github.com/larapack/mobiledetect/actions/workflows/tests.yml)
+[![License](https://img.shields.io/packagist/l/larapack/mobiledetect.svg?style=flat-square)](LICENSE)
 
-[![Build Status](https://travis-ci.org/larapack/mobiledetect.svg)](https://travis-ci.org/larapack/laravel-mobiledetect)
-[![Total Downloads](https://poser.pugx.org/larapack/mobiledetect/downloads.svg)](https://packagist.org/packages/larapack/mobiledetect)
-[![Latest Stable Version](https://poser.pugx.org/larapack/mobiledetect/v/stable.svg)](https://packagist.org/packages/larapack/mobiledetect)
-[![Latest Unstable Version](https://poser.pugx.org/larapack/mobiledetect/v/unstable.svg)](https://packagist.org/packages/larapack/mobiledetect)
-[![License](https://poser.pugx.org/larapack/mobiledetect/license.svg)](https://packagist.org/packages/larapack/mobiledetect)
+Detect **phones, tablets and desktops** in your Laravel app, with a facade and Blade directives. It's powered by [Mobile Detect](https://github.com/serbanghita/Mobile-Detect).
 
-Info
-====================
+```blade
+@phone
+    <a href="tel:+4512345678">Call us</a>
+@endphone
 
-Version: 1.0    
-Author: Mark Topper [[Facebook]](https://www.facebook.com/marktopper) [[Github]](https://github.com/marktopper) [[X]](https://x.com/marktopper)\
-Website: [www.webman.io](https://www.webman.io/larapack/mobiledetect)   
-Email: [mark@webman.io](mailto:mark@webman.io)
-
-### Installation
-
-First add the package to your composer by running command `composer require larapack/mobiledetect 1.*` or by adding the following code to `composer.json` followed by running the command `composer update`:
+@desktop
+    <p>Call us on +45 12 34 56 78</p>
+@enddesktop
 ```
+
+## Installation
+
+```bash
+composer require larapack/mobiledetect
+```
+
+The service provider and the `MobileDetect` facade alias are registered automatically.
+
+## Usage
+
+### Blade directives
+
+| Directive | True for |
+|---|---|
+| `@mobile ... @endmobile` | Phones **and** tablets |
+| `@phone ... @endphone` | Phones only |
+| `@tablet ... @endtablet` | Tablets only |
+| `@desktop ... @enddesktop` | Everything that isn't a phone or tablet |
+
+Each directive supports `@else`:
+
+```blade
+@mobile
+    @include('nav.mobile')
+@else
+    @include('nav.desktop')
+@endmobile
+```
+
+### Facade
+
+```php
+use Larapack\MobileDetect\MobileDetect;
+
+MobileDetect::isMobile();          // phones and tablets
+MobileDetect::isTablet();
+MobileDetect::is('iOS');           // any rule Mobile Detect knows
+MobileDetect::isAndroidOS();       // magic methods work too
+MobileDetect::version('Android');  // "14"
+```
+
+### Dependency injection
+
+The detector is bound in the container for the current request, so you can type-hint it:
+
+```php
+use Detection\MobileDetect;
+
+public function show(MobileDetect $detect)
 {
-    "require": {
-        "larapack/mobiledetect": "1.*"
-    }
+    return view($detect->isMobile() ? 'home.mobile' : 'home');
 }
 ```
 
-Add the alias to the aliases in your `app/config/app.php`:
-```
-'aliases' => array(
-    // ...
-    'MobileDetect' => 'Larapack\MobileDetect\MobileDetect',
-)
-```
+It reads the headers of the Laravel request (not PHP's `$_SERVER`), and it's rebuilt for every request, so it works with Laravel Octane and in your tests.
 
-### Usage
+See the [Mobile Detect documentation](https://github.com/serbanghita/Mobile-Detect) for every available check.
 
-The following examples assume you use the MobileDetect class name as alias, but the packages is namespaced so you can name the facade as you wish.
+## Upgrading from 1.x
 
-```
-$detect = MobileDetect;
+Version 1 only worked on Laravel 4. Version 2 is a rewrite:
 
-if ($detect->isMobile()){
-  // this is a mobile
-}
-else if ($detect->isTablet()){
-  // this is a tablet
-}
+- Remove `'MobileDetect' => 'Larapack\MobileDetect\MobileDetect'` from `config/app.php`. The alias is registered automatically.
+- Call methods statically on the facade (`MobileDetect::isMobile()`, `MobileDetect::isIE()`) or inject `Detection\MobileDetect`.
 
-if ($detect->isIE()){
-  // this is IE -.-'
-}
+## Compatibility
+
+| larapack/mobiledetect | Laravel | PHP | Mobile Detect |
+|---|---|---|---|
+| 2.x | 11 – 13 | 8.2 – 8.5 | 4.x |
+| 1.x | 4.x | 5.3+ | 2.8 |
+
+## Testing
+
+```bash
+composer test
 ```
 
-More examples on http://mobiledetect.net/
+## Changelog
+
+See [CHANGELOG.md](CHANGELOG.md) for what changed between releases.
+
+## Contributing
+
+Contributions are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+The MIT License (MIT). See [LICENSE](LICENSE) for details.

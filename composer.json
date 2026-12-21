@@ -1,7 +1,23 @@
 {
     "name": "larapack/mobiledetect",
-    "version": "1.0",
-    "description": "Laravel package for MobileDetect",
+    "description": "Detect phones, tablets and desktops in Laravel with Mobile Detect: a facade and Blade directives.",
+    "keywords": [
+        "laravel",
+        "mobile",
+        "tablet",
+        "detect",
+        "mobile-detect",
+        "user-agent",
+        "blade",
+        "larapack"
+    ],
+    "license": "MIT",
+    "type": "library",
+    "homepage": "https://github.com/larapack/mobiledetect",
+    "support": {
+        "issues": "https://github.com/larapack/mobiledetect/issues",
+        "source": "https://github.com/larapack/mobiledetect"
+    },
     "authors": [
         {
             "name": "Mark Topper",
@@ -9,19 +25,41 @@
         }
     ],
     "require": {
-        "php": ">=5.3.0",
-        "illuminate/support": "4.x",
-        "mobiledetect/mobiledetectlib": "2.8.*"
+        "php": "^8.2",
+        "illuminate/support": "^11.0 || ^12.0 || ^13.0",
+        "illuminate/view": "^11.0 || ^12.0 || ^13.0",
+        "mobiledetect/mobiledetectlib": "^4.8"
+    },
+    "require-dev": {
+        "orchestra/testbench": "^9.0 || ^10.0 || ^11.0",
+        "phpunit/phpunit": "^10.5 || ^11.5 || ^12.0"
     },
     "autoload": {
-        "psr-0": {
-            "Larapack\\MobileDetect": "src/"
+        "psr-4": {
+            "Larapack\\MobileDetect\\": "src/"
         }
     },
-    "minimum-stability": "dev",
-    "extra": {
-        "branch-alias": {
-            "dev-master": "1.x-dev"
+    "autoload-dev": {
+        "psr-4": {
+            "Larapack\\MobileDetect\\Tests\\": "tests/"
         }
-    }
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Larapack\\MobileDetect\\MobileDetectServiceProvider"
+            ],
+            "aliases": {
+                "MobileDetect": "Larapack\\MobileDetect\\MobileDetect"
+            }
+        }
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
 }
